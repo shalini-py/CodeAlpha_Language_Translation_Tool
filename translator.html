@@ -61,19 +61,29 @@ function copyText(){
   navigator.clipboard.writeText(t);
   alert("Copied!");
 }
-function speakText(){
-  let t = document.getElementById("output").innerText;
-  let to = document.getElementById("toLang").value;
-  let u = new SpeechSynthesisUtterance(t);
-  if(to == "hi") u.lang = "hi-IN";
-  if(to == "en") u.lang = "en-US";
-  if(to == "es") u.lang = "es-ES";
-  if(to == "fr") u.lang = "fr-FR";
-  if(to == "de") u.lang = "de-DE";
-  if(to == "ur") u.lang = "ur-PK";
-  u.rate = 0.9;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
+function speakText() {
+    let text = document.getElementById("outputText").value;
+    let toLang = document.getElementById("toLang").value;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    if (toLang === 'ur') {
+        speech.lang = 'ur-PK';
+    } else if (toLang === 'hi') {
+        speech.lang = 'hi-IN';
+    } else {
+        speech.lang = toLang;
+    }
+
+    let voices = window.speechSynthesis.getVoices();
+    let selectedVoice = voices.find(v => v.lang === speech.lang) || voices.find(v => v.lang.startsWith(toLang));
+    
+    if (selectedVoice) {
+        speech.voice = selectedVoice;
+    }
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
 }
 </script>
 </body>
