@@ -1,6 +1,6 @@
 # Language Translation Tool
 
-A web-based Language Translation Tool developed as part of the CodeAlpha Internship - Task 1.
+A web-based Language Translation Tool developed as part of the CodeAlpha Internship.
 
 ## Overview
 This application allows users to translate text between multiple languages in real time using the MyMemory Translation API. It is built using standard web technologies and focuses on simplicity, usability, and performance.
@@ -16,7 +16,7 @@ This application allows users to translate text between multiple languages in re
 - HTML
 - CSS
 - JavaScript
-- MyMemory Translation API
+- Google Translation API
 - Web Speech API
 
 ## How to Run
@@ -29,5 +29,5 @@ This application allows users to translate text between multiple languages in re
 
 ## Author
 Shalini
-CodeAlpha Internship - Task 1
+
 
