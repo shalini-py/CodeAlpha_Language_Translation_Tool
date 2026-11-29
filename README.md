@@ -3,7 +3,7 @@
 A web-based Language Translation Tool developed as part of the CodeAlpha Internship.
 
 ## Overview
-This application allows users to translate text between multiple languages in real time using the MyMemory Translation API. It is built using standard web technologies and focuses on simplicity, usability, and performance.
+This application allows users to translate text between multiple languages in real time using the Google Translation API. It is built using standard web technologies and focuses on simplicity, usability, and performance.
 
 ## Features
 - Real-time translation between multiple languages
