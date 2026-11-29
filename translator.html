@@ -65,25 +65,21 @@ function speakText() {
     let text = document.getElementById("outputText").value;
     let toLang = document.getElementById("toLang").value;
 
-    let speech = new SpeechSynthesisUtterance(text);
+    if (!text) {
+        return;
+    }
 
+    let langCode = toLang;
     if (toLang === 'ur') {
-        speech.lang = 'ur-PK';
-    } else if (toLang === 'hi') {
-        speech.lang = 'hi-IN';
-    } else {
-        speech.lang = toLang;
+        langCode = 'ur';
+    }
+    if (toLang === 'hi') {
+        langCode = 'hi';
     }
 
-    let voices = window.speechSynthesis.getVoices();
-    let selectedVoice = voices.find(v => v.lang === speech.lang) || voices.find(v => v.lang.startsWith(toLang));
-    
-    if (selectedVoice) {
-        speech.voice = selectedVoice;
-    }
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(speech);
+    let url = "https://translate.google.com/translate_tts?ie=UTF-8&q=" + encodeURIComponent(text) + "&tl=" + langCode + "&client=tw-ob";
+    let audio = new Audio(url);
+    audio.play();
 }
 </script>
 </body>
