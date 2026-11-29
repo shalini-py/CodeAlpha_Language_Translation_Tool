@@ -24,7 +24,7 @@ This application allows users to translate text between multiple languages in re
 2. Open the `translator.html` file in any modern web browser.
 3. Or open live link below.
 
-##Live demo 
+## Live demo 
 https://shalini-py.github.io/CodeAlpha_Language_Translation_Tool/translator.html
 
 ## Project Structure
